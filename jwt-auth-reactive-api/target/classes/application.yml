@@ -1,0 +1,79 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: jwt-auth-reactive-api
+
+  # R2DBC Configuration for MySQL with XAMPP
+  r2dbc:
+    url: r2dbc:mysql://localhost:3306/auth_reactive_db
+    username: root
+    password: ""
+    pool:
+      initial-size: 5
+      max-size: 20
+      max-idle-time: 30m
+      validation-query: SELECT 1
+
+  # SQL Initialization - DESHABILITADO ya que usamos XAMPP
+  sql:
+    init:
+      mode: never
+
+  # Jackson Configuration
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: false
+
+# JWT Configuration
+jwt:
+  secret: mySecretKey123456789mySecretKey123456789mySecretKey123456789mySecretKey123456789
+  expiration: 86400000 # 24 hours in milliseconds (24 * 60 * 60 * 1000)
+  refresh-expiration: 604800000 # 7 days in milliseconds (7 * 24 * 60 * 60 * 1000)
+
+# Application Configuration
+app:
+  default:
+    admin:
+      username: admin
+      email: admin@example.com
+      password: admin123
+
+# Logging Configuration
+logging:
+  level:
+    com.auth.jwtauthreactiveapi: DEBUG
+    org.springframework.security: INFO
+    org.springframework.r2dbc: DEBUG
+    reactor.netty: INFO
+    io.r2dbc.mysql: DEBUG
+    io.r2dbc: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/jwt-auth-api.log
+
+# Management Endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: always
+  info:
+    env:
+      enabled: true
+
+# Info for Actuator
+info:
+  app:
+    name: JWT Auth Reactive API
+    description: API REST de autenticaci�n con JWT y programaci�n reactiva
+    version: 1.0.0

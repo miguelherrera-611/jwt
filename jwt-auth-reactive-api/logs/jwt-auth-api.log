@@ -1,0 +1,734 @@
+2025-09-07 10:45:05 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Starting JwtAuthReactiveApiApplication using Java 17.0.16 with PID 3404 (C:\Users\maho4\IdeaProjects\jwt-auth-reactive-api\target\classes started by maho4 in C:\Users\maho4\IdeaProjects\jwt-auth-reactive-api)
+2025-09-07 10:45:05 [restartedMain] DEBUG c.a.j.JwtAuthReactiveApiApplication - Running with Spring Boot v3.2.0, Spring v6.1.1
+2025-09-07 10:45:05 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - No active profile set, falling back to 1 default profile: "default"
+2025-09-07 10:45:05 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-09-07 10:45:05 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-09-07 10:45:06 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+2025-09-07 10:45:06 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 231 ms. Found 2 R2DBC repository interfaces.
+2025-09-07 10:45:08 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-09-07 10:45:09 [restartedMain] INFO  o.s.b.w.e.netty.NettyWebServer - Netty started on port 8080
+2025-09-07 10:45:09 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Started JwtAuthReactiveApiApplication in 4.1 seconds (process running for 5.377)
+2025-09-07 10:45:09 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - JWT Auth Reactive API iniciada exitosamente
+2025-09-07 10:45:09 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Documentación disponible en: http://localhost:8080/actuator
+2025-09-07 10:45:09 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Endpoints principales:
+2025-09-07 10:45:09 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - POST /api/auth/register - Registro de usuarios
+2025-09-07 10:45:09 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - POST /api/auth/login - Inicio de sesión
+2025-09-07 10:45:09 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - GET /api/auth/profile - Perfil del usuario
+2025-09-07 10:45:09 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - GET /api/users - Lista de usuarios (ADMIN)
+2025-09-07 10:50:58 [reactor-http-nio-6] INFO  c.a.j.controller.AuthController - POST /api/auth/login - Iniciando sesión: user
+2025-09-07 10:50:58 [reactor-http-nio-6] INFO  c.a.j.service.AuthService - Iniciando login para usuario: user
+2025-09-07 10:51:00 [reactor-tcp-nio-2] ERROR c.a.j.service.AuthService - Error en login para usuario user: Credenciales inválidas
+2025-09-07 10:51:00 [reactor-tcp-nio-2] ERROR c.a.j.controller.AuthController - Error en login: Credenciales inválidas
+2025-09-07 10:51:00 [reactor-tcp-nio-2] ERROR c.a.j.e.GlobalExceptionHandler - Credenciales inválidas: Credenciales inválidas
+2025-09-07 10:52:20 [reactor-tcp-nio-5] WARN  i.a.r.m.client.ReactorNettyClient - Connection unexpectedly closed
+2025-09-07 10:52:20 [reactor-tcp-nio-4] WARN  i.a.r.m.client.ReactorNettyClient - Connection unexpectedly closed
+2025-09-07 10:52:20 [reactor-tcp-nio-2] WARN  i.a.r.m.client.ReactorNettyClient - Connection unexpectedly closed
+2025-09-07 10:52:20 [reactor-tcp-nio-3] WARN  i.a.r.m.client.ReactorNettyClient - Connection unexpectedly closed
+2025-09-07 10:52:20 [reactor-tcp-nio-6] WARN  i.a.r.m.client.ReactorNettyClient - Connection unexpectedly closed
+2025-09-07 10:52:20 [reactor-tcp-nio-4] ERROR reactor.core.publisher.Operators - Operator called default onErrorDropped
+io.asyncer.r2dbc.mysql.client.MySqlConnectionClosedException: Connection unexpectedly closed
+	at io.asyncer.r2dbc.mysql.client.ClientExceptions.unexpectedClosed(ClientExceptions.java:32)
+	at io.asyncer.r2dbc.mysql.client.ReactorNettyClient.handleClose(ReactorNettyClient.java:309)
+	at reactor.core.publisher.FluxPeek$PeekSubscriber.onComplete(FluxPeek.java:265)
+	at reactor.core.publisher.Operators$MultiSubscriptionSubscriber.onComplete(Operators.java:2231)
+	at reactor.core.publisher.FluxConcatMapNoPrefetch$FluxConcatMapNoPrefetchSubscriber.onComplete(FluxConcatMapNoPrefetch.java:240)
+	at reactor.core.publisher.SinkManyUnicast.checkTerminated(SinkManyUnicast.java:390)
+	at reactor.core.publisher.SinkManyUnicast.drainRegular(SinkManyUnicast.java:275)
+	at reactor.core.publisher.SinkManyUnicast.drain(SinkManyUnicast.java:365)
+	at reactor.core.publisher.SinkManyUnicast.tryEmitComplete(SinkManyUnicast.java:204)
+	at reactor.core.publisher.SinkManySerialized.tryEmitComplete(SinkManySerialized.java:64)
+	at reactor.core.publisher.InternalManySink.emitComplete(InternalManySink.java:68)
+	at io.asyncer.r2dbc.mysql.client.ReactorNettyClient.resumeError(ReactorNettyClient.java:280)
+	at reactor.core.publisher.FluxOnErrorResume$ResumeSubscriber.onError(FluxOnErrorResume.java:94)
+	at reactor.core.publisher.FluxPeek$PeekSubscriber.onError(FluxPeek.java:222)
+	at reactor.netty.channel.FluxReceive.terminateReceiver(FluxReceive.java:480)
+	at reactor.netty.channel.FluxReceive.drainReceiver(FluxReceive.java:275)
+	at reactor.netty.channel.FluxReceive.onInboundError(FluxReceive.java:468)
+	at reactor.netty.channel.ChannelOperations.onInboundError(ChannelOperations.java:515)
+	at reactor.netty.channel.ChannelOperationsHandler.exceptionCaught(ChannelOperationsHandler.java:145)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeExceptionCaught(AbstractChannelHandlerContext.java:346)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeExceptionCaught(AbstractChannelHandlerContext.java:325)
+	at io.netty.channel.AbstractChannelHandlerContext.fireExceptionCaught(AbstractChannelHandlerContext.java:317)
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.exceptionCaught(DefaultChannelPipeline.java:1377)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeExceptionCaught(AbstractChannelHandlerContext.java:346)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeExceptionCaught(AbstractChannelHandlerContext.java:325)
+	at io.netty.channel.DefaultChannelPipeline.fireExceptionCaught(DefaultChannelPipeline.java:907)
+	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.handleReadException(AbstractNioByteChannel.java:125)
+	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:177)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKey(NioEventLoop.java:788)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeysOptimized(NioEventLoop.java:724)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeys(NioEventLoop.java:650)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:562)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+2025-09-07 10:52:20 [reactor-tcp-nio-6] ERROR reactor.core.publisher.Operators - Operator called default onErrorDropped
+io.asyncer.r2dbc.mysql.client.MySqlConnectionClosedException: Connection unexpectedly closed
+	at io.asyncer.r2dbc.mysql.client.ClientExceptions.unexpectedClosed(ClientExceptions.java:32)
+	at io.asyncer.r2dbc.mysql.client.ReactorNettyClient.handleClose(ReactorNettyClient.java:309)
+	at reactor.core.publisher.FluxPeek$PeekSubscriber.onComplete(FluxPeek.java:265)
+	at reactor.core.publisher.Operators$MultiSubscriptionSubscriber.onComplete(Operators.java:2231)
+	at reactor.core.publisher.FluxConcatMapNoPrefetch$FluxConcatMapNoPrefetchSubscriber.onComplete(FluxConcatMapNoPrefetch.java:240)
+	at reactor.core.publisher.SinkManyUnicast.checkTerminated(SinkManyUnicast.java:390)
+	at reactor.core.publisher.SinkManyUnicast.drainRegular(SinkManyUnicast.java:275)
+	at reactor.core.publisher.SinkManyUnicast.drain(SinkManyUnicast.java:365)
+	at reactor.core.publisher.SinkManyUnicast.tryEmitComplete(SinkManyUnicast.java:204)
+	at reactor.core.publisher.SinkManySerialized.tryEmitComplete(SinkManySerialized.java:64)
+	at reactor.core.publisher.InternalManySink.emitComplete(InternalManySink.java:68)
+	at io.asyncer.r2dbc.mysql.client.ReactorNettyClient.resumeError(ReactorNettyClient.java:280)
+	at reactor.core.publisher.FluxOnErrorResume$ResumeSubscriber.onError(FluxOnErrorResume.java:94)
+	at reactor.core.publisher.FluxPeek$PeekSubscriber.onError(FluxPeek.java:222)
+	at reactor.netty.channel.FluxReceive.terminateReceiver(FluxReceive.java:480)
+	at reactor.netty.channel.FluxReceive.drainReceiver(FluxReceive.java:275)
+	at reactor.netty.channel.FluxReceive.onInboundError(FluxReceive.java:468)
+	at reactor.netty.channel.ChannelOperations.onInboundError(ChannelOperations.java:515)
+	at reactor.netty.channel.ChannelOperationsHandler.exceptionCaught(ChannelOperationsHandler.java:145)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeExceptionCaught(AbstractChannelHandlerContext.java:346)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeExceptionCaught(AbstractChannelHandlerContext.java:325)
+	at io.netty.channel.AbstractChannelHandlerContext.fireExceptionCaught(AbstractChannelHandlerContext.java:317)
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.exceptionCaught(DefaultChannelPipeline.java:1377)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeExceptionCaught(AbstractChannelHandlerContext.java:346)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeExceptionCaught(AbstractChannelHandlerContext.java:325)
+	at io.netty.channel.DefaultChannelPipeline.fireExceptionCaught(DefaultChannelPipeline.java:907)
+	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.handleReadException(AbstractNioByteChannel.java:125)
+	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:177)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKey(NioEventLoop.java:788)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeysOptimized(NioEventLoop.java:724)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeys(NioEventLoop.java:650)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:562)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+2025-09-07 10:52:20 [reactor-tcp-nio-2] ERROR reactor.core.publisher.Operators - Operator called default onErrorDropped
+io.asyncer.r2dbc.mysql.client.MySqlConnectionClosedException: Connection unexpectedly closed
+	at io.asyncer.r2dbc.mysql.client.ClientExceptions.unexpectedClosed(ClientExceptions.java:32)
+	at io.asyncer.r2dbc.mysql.client.ReactorNettyClient.handleClose(ReactorNettyClient.java:309)
+	at reactor.core.publisher.FluxPeek$PeekSubscriber.onComplete(FluxPeek.java:265)
+	at reactor.core.publisher.Operators$MultiSubscriptionSubscriber.onComplete(Operators.java:2231)
+	at reactor.core.publisher.FluxConcatMapNoPrefetch$FluxConcatMapNoPrefetchSubscriber.onComplete(FluxConcatMapNoPrefetch.java:240)
+	at reactor.core.publisher.SinkManyUnicast.checkTerminated(SinkManyUnicast.java:390)
+	at reactor.core.publisher.SinkManyUnicast.drainRegular(SinkManyUnicast.java:275)
+	at reactor.core.publisher.SinkManyUnicast.drain(SinkManyUnicast.java:365)
+	at reactor.core.publisher.SinkManyUnicast.tryEmitComplete(SinkManyUnicast.java:204)
+	at reactor.core.publisher.SinkManySerialized.tryEmitComplete(SinkManySerialized.java:64)
+	at reactor.core.publisher.InternalManySink.emitComplete(InternalManySink.java:68)
+	at io.asyncer.r2dbc.mysql.client.ReactorNettyClient.resumeError(ReactorNettyClient.java:280)
+	at reactor.core.publisher.FluxOnErrorResume$ResumeSubscriber.onError(FluxOnErrorResume.java:94)
+	at reactor.core.publisher.FluxPeek$PeekSubscriber.onError(FluxPeek.java:222)
+	at reactor.netty.channel.FluxReceive.terminateReceiver(FluxReceive.java:480)
+	at reactor.netty.channel.FluxReceive.drainReceiver(FluxReceive.java:275)
+	at reactor.netty.channel.FluxReceive.onInboundError(FluxReceive.java:468)
+	at reactor.netty.channel.ChannelOperations.onInboundError(ChannelOperations.java:515)
+	at reactor.netty.channel.ChannelOperationsHandler.exceptionCaught(ChannelOperationsHandler.java:145)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeExceptionCaught(AbstractChannelHandlerContext.java:346)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeExceptionCaught(AbstractChannelHandlerContext.java:325)
+	at io.netty.channel.AbstractChannelHandlerContext.fireExceptionCaught(AbstractChannelHandlerContext.java:317)
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.exceptionCaught(DefaultChannelPipeline.java:1377)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeExceptionCaught(AbstractChannelHandlerContext.java:346)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeExceptionCaught(AbstractChannelHandlerContext.java:325)
+	at io.netty.channel.DefaultChannelPipeline.fireExceptionCaught(DefaultChannelPipeline.java:907)
+	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.handleReadException(AbstractNioByteChannel.java:125)
+	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:177)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKey(NioEventLoop.java:788)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeysOptimized(NioEventLoop.java:724)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeys(NioEventLoop.java:650)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:562)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+2025-09-07 10:52:20 [reactor-tcp-nio-3] ERROR reactor.core.publisher.Operators - Operator called default onErrorDropped
+io.asyncer.r2dbc.mysql.client.MySqlConnectionClosedException: Connection unexpectedly closed
+	at io.asyncer.r2dbc.mysql.client.ClientExceptions.unexpectedClosed(ClientExceptions.java:32)
+	at io.asyncer.r2dbc.mysql.client.ReactorNettyClient.handleClose(ReactorNettyClient.java:309)
+	at reactor.core.publisher.FluxPeek$PeekSubscriber.onComplete(FluxPeek.java:265)
+	at reactor.core.publisher.Operators$MultiSubscriptionSubscriber.onComplete(Operators.java:2231)
+	at reactor.core.publisher.FluxConcatMapNoPrefetch$FluxConcatMapNoPrefetchSubscriber.onComplete(FluxConcatMapNoPrefetch.java:240)
+	at reactor.core.publisher.SinkManyUnicast.checkTerminated(SinkManyUnicast.java:390)
+	at reactor.core.publisher.SinkManyUnicast.drainRegular(SinkManyUnicast.java:275)
+	at reactor.core.publisher.SinkManyUnicast.drain(SinkManyUnicast.java:365)
+	at reactor.core.publisher.SinkManyUnicast.tryEmitComplete(SinkManyUnicast.java:204)
+	at reactor.core.publisher.SinkManySerialized.tryEmitComplete(SinkManySerialized.java:64)
+	at reactor.core.publisher.InternalManySink.emitComplete(InternalManySink.java:68)
+	at io.asyncer.r2dbc.mysql.client.ReactorNettyClient.resumeError(ReactorNettyClient.java:280)
+	at reactor.core.publisher.FluxOnErrorResume$ResumeSubscriber.onError(FluxOnErrorResume.java:94)
+	at reactor.core.publisher.FluxPeek$PeekSubscriber.onError(FluxPeek.java:222)
+	at reactor.netty.channel.FluxReceive.terminateReceiver(FluxReceive.java:480)
+	at reactor.netty.channel.FluxReceive.drainReceiver(FluxReceive.java:275)
+	at reactor.netty.channel.FluxReceive.onInboundError(FluxReceive.java:468)
+	at reactor.netty.channel.ChannelOperations.onInboundError(ChannelOperations.java:515)
+	at reactor.netty.channel.ChannelOperationsHandler.exceptionCaught(ChannelOperationsHandler.java:145)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeExceptionCaught(AbstractChannelHandlerContext.java:346)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeExceptionCaught(AbstractChannelHandlerContext.java:325)
+	at io.netty.channel.AbstractChannelHandlerContext.fireExceptionCaught(AbstractChannelHandlerContext.java:317)
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.exceptionCaught(DefaultChannelPipeline.java:1377)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeExceptionCaught(AbstractChannelHandlerContext.java:346)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeExceptionCaught(AbstractChannelHandlerContext.java:325)
+	at io.netty.channel.DefaultChannelPipeline.fireExceptionCaught(DefaultChannelPipeline.java:907)
+	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.handleReadException(AbstractNioByteChannel.java:125)
+	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:177)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKey(NioEventLoop.java:788)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeysOptimized(NioEventLoop.java:724)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeys(NioEventLoop.java:650)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:562)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+2025-09-07 10:52:20 [reactor-tcp-nio-5] ERROR reactor.core.publisher.Operators - Operator called default onErrorDropped
+io.asyncer.r2dbc.mysql.client.MySqlConnectionClosedException: Connection unexpectedly closed
+	at io.asyncer.r2dbc.mysql.client.ClientExceptions.unexpectedClosed(ClientExceptions.java:32)
+	at io.asyncer.r2dbc.mysql.client.ReactorNettyClient.handleClose(ReactorNettyClient.java:309)
+	at reactor.core.publisher.FluxPeek$PeekSubscriber.onComplete(FluxPeek.java:265)
+	at reactor.core.publisher.Operators$MultiSubscriptionSubscriber.onComplete(Operators.java:2231)
+	at reactor.core.publisher.FluxConcatMapNoPrefetch$FluxConcatMapNoPrefetchSubscriber.onComplete(FluxConcatMapNoPrefetch.java:240)
+	at reactor.core.publisher.SinkManyUnicast.checkTerminated(SinkManyUnicast.java:390)
+	at reactor.core.publisher.SinkManyUnicast.drainRegular(SinkManyUnicast.java:275)
+	at reactor.core.publisher.SinkManyUnicast.drain(SinkManyUnicast.java:365)
+	at reactor.core.publisher.SinkManyUnicast.tryEmitComplete(SinkManyUnicast.java:204)
+	at reactor.core.publisher.SinkManySerialized.tryEmitComplete(SinkManySerialized.java:64)
+	at reactor.core.publisher.InternalManySink.emitComplete(InternalManySink.java:68)
+	at io.asyncer.r2dbc.mysql.client.ReactorNettyClient.resumeError(ReactorNettyClient.java:280)
+	at reactor.core.publisher.FluxOnErrorResume$ResumeSubscriber.onError(FluxOnErrorResume.java:94)
+	at reactor.core.publisher.FluxPeek$PeekSubscriber.onError(FluxPeek.java:222)
+	at reactor.netty.channel.FluxReceive.terminateReceiver(FluxReceive.java:480)
+	at reactor.netty.channel.FluxReceive.drainReceiver(FluxReceive.java:275)
+	at reactor.netty.channel.FluxReceive.onInboundError(FluxReceive.java:468)
+	at reactor.netty.channel.ChannelOperations.onInboundError(ChannelOperations.java:515)
+	at reactor.netty.channel.ChannelOperationsHandler.exceptionCaught(ChannelOperationsHandler.java:145)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeExceptionCaught(AbstractChannelHandlerContext.java:346)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeExceptionCaught(AbstractChannelHandlerContext.java:325)
+	at io.netty.channel.AbstractChannelHandlerContext.fireExceptionCaught(AbstractChannelHandlerContext.java:317)
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.exceptionCaught(DefaultChannelPipeline.java:1377)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeExceptionCaught(AbstractChannelHandlerContext.java:346)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeExceptionCaught(AbstractChannelHandlerContext.java:325)
+	at io.netty.channel.DefaultChannelPipeline.fireExceptionCaught(DefaultChannelPipeline.java:907)
+	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.handleReadException(AbstractNioByteChannel.java:125)
+	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:177)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKey(NioEventLoop.java:788)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeysOptimized(NioEventLoop.java:724)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeys(NioEventLoop.java:650)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:562)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+2025-09-07 10:52:20 [reactor-tcp-nio-3] ERROR i.a.r.m.client.ReactorNettyClient - Error: Connection reset
+java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.SocketChannelImpl.throwConnectionReset(SocketChannelImpl.java:394)
+	at java.base/sun.nio.ch.SocketChannelImpl.read(SocketChannelImpl.java:426)
+	at io.netty.buffer.PooledByteBuf.setBytes(PooledByteBuf.java:254)
+	at io.netty.buffer.AbstractByteBuf.writeBytes(AbstractByteBuf.java:1132)
+	at io.netty.channel.socket.nio.NioSocketChannel.doReadBytes(NioSocketChannel.java:357)
+	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:151)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKey(NioEventLoop.java:788)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeysOptimized(NioEventLoop.java:724)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeys(NioEventLoop.java:650)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:562)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+2025-09-07 10:52:20 [reactor-tcp-nio-4] ERROR i.a.r.m.client.ReactorNettyClient - Error: Connection reset
+java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.SocketChannelImpl.throwConnectionReset(SocketChannelImpl.java:394)
+	at java.base/sun.nio.ch.SocketChannelImpl.read(SocketChannelImpl.java:426)
+	at io.netty.buffer.PooledByteBuf.setBytes(PooledByteBuf.java:254)
+	at io.netty.buffer.AbstractByteBuf.writeBytes(AbstractByteBuf.java:1132)
+	at io.netty.channel.socket.nio.NioSocketChannel.doReadBytes(NioSocketChannel.java:357)
+	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:151)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKey(NioEventLoop.java:788)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeysOptimized(NioEventLoop.java:724)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeys(NioEventLoop.java:650)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:562)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+2025-09-07 10:52:20 [reactor-tcp-nio-5] ERROR i.a.r.m.client.ReactorNettyClient - Error: Connection reset
+java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.SocketChannelImpl.throwConnectionReset(SocketChannelImpl.java:394)
+	at java.base/sun.nio.ch.SocketChannelImpl.read(SocketChannelImpl.java:426)
+	at io.netty.buffer.PooledByteBuf.setBytes(PooledByteBuf.java:254)
+	at io.netty.buffer.AbstractByteBuf.writeBytes(AbstractByteBuf.java:1132)
+	at io.netty.channel.socket.nio.NioSocketChannel.doReadBytes(NioSocketChannel.java:357)
+	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:151)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKey(NioEventLoop.java:788)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeysOptimized(NioEventLoop.java:724)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeys(NioEventLoop.java:650)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:562)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+2025-09-07 10:52:20 [reactor-tcp-nio-2] ERROR i.a.r.m.client.ReactorNettyClient - Error: Connection reset
+java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.SocketChannelImpl.throwConnectionReset(SocketChannelImpl.java:394)
+	at java.base/sun.nio.ch.SocketChannelImpl.read(SocketChannelImpl.java:426)
+	at io.netty.buffer.PooledByteBuf.setBytes(PooledByteBuf.java:254)
+	at io.netty.buffer.AbstractByteBuf.writeBytes(AbstractByteBuf.java:1132)
+	at io.netty.channel.socket.nio.NioSocketChannel.doReadBytes(NioSocketChannel.java:357)
+	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:151)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKey(NioEventLoop.java:788)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeysOptimized(NioEventLoop.java:724)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeys(NioEventLoop.java:650)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:562)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+2025-09-07 10:52:20 [reactor-tcp-nio-6] ERROR i.a.r.m.client.ReactorNettyClient - Error: Connection reset
+java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.SocketChannelImpl.throwConnectionReset(SocketChannelImpl.java:394)
+	at java.base/sun.nio.ch.SocketChannelImpl.read(SocketChannelImpl.java:426)
+	at io.netty.buffer.PooledByteBuf.setBytes(PooledByteBuf.java:254)
+	at io.netty.buffer.AbstractByteBuf.writeBytes(AbstractByteBuf.java:1132)
+	at io.netty.channel.socket.nio.NioSocketChannel.doReadBytes(NioSocketChannel.java:357)
+	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:151)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKey(NioEventLoop.java:788)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeysOptimized(NioEventLoop.java:724)
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeys(NioEventLoop.java:650)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:562)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+2025-09-07 10:52:36 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Starting JwtAuthReactiveApiApplication using Java 17.0.16 with PID 14764 (C:\Users\maho4\IdeaProjects\jwt-auth-reactive-api\target\classes started by maho4 in C:\Users\maho4\IdeaProjects\jwt-auth-reactive-api)
+2025-09-07 10:52:36 [restartedMain] DEBUG c.a.j.JwtAuthReactiveApiApplication - Running with Spring Boot v3.2.0, Spring v6.1.1
+2025-09-07 10:52:36 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - No active profile set, falling back to 1 default profile: "default"
+2025-09-07 10:52:36 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-09-07 10:52:36 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-09-07 10:52:37 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+2025-09-07 10:52:37 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 419 ms. Found 2 R2DBC repository interfaces.
+2025-09-07 10:52:39 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-09-07 10:52:40 [restartedMain] INFO  o.s.b.w.e.netty.NettyWebServer - Netty started on port 8080
+2025-09-07 10:52:40 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Started JwtAuthReactiveApiApplication in 4.266 seconds (process running for 5.575)
+2025-09-07 10:52:40 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - JWT Auth Reactive API iniciada exitosamente
+2025-09-07 10:52:40 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Documentación disponible en: http://localhost:8080/actuator
+2025-09-07 10:52:40 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Endpoints principales:
+2025-09-07 10:52:40 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - POST /api/auth/register - Registro de usuarios
+2025-09-07 10:52:40 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - POST /api/auth/login - Inicio de sesión
+2025-09-07 10:52:40 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - GET /api/auth/profile - Perfil del usuario
+2025-09-07 10:52:40 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - GET /api/users - Lista de usuarios (ADMIN)
+2025-09-07 11:01:46 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (0 additions, 1 deletion, 0 modifications)
+2025-09-07 11:01:47 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Iniciando JWT Auth Reactive API...
+2025-09-07 11:01:47 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Starting JwtAuthReactiveApiApplication using Java 17.0.16 with PID 14764 (C:\Users\maho4\IdeaProjects\jwt-auth-reactive-api\target\classes started by maho4 in C:\Users\maho4\IdeaProjects\jwt-auth-reactive-api)
+2025-09-07 11:01:47 [restartedMain] DEBUG c.a.j.JwtAuthReactiveApiApplication - Running with Spring Boot v3.2.0, Spring v6.1.1
+2025-09-07 11:01:47 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - No active profile set, falling back to 1 default profile: "default"
+2025-09-07 11:01:47 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+2025-09-07 11:01:47 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 15 ms. Found 2 R2DBC repository interfaces.
+2025-09-07 11:01:47 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-09-07 11:01:48 [restartedMain] INFO  o.s.b.w.e.netty.NettyWebServer - Netty started on port 8080
+2025-09-07 11:01:48 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Started JwtAuthReactiveApiApplication in 1.001 seconds (process running for 553.369)
+2025-09-07 11:01:48 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2025-09-07 11:01:48 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - JWT Auth Reactive API iniciada exitosamente
+2025-09-07 11:01:48 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Documentación disponible en: http://localhost:8080/actuator
+2025-09-07 11:01:48 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Endpoints principales:
+2025-09-07 11:01:48 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - POST /api/auth/register - Registro de usuarios
+2025-09-07 11:01:48 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - POST /api/auth/login - Inicio de sesión
+2025-09-07 11:01:48 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - GET /api/auth/profile - Perfil del usuario
+2025-09-07 11:01:48 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - GET /api/users - Lista de usuarios (ADMIN)
+2025-09-07 11:01:49 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (1 addition, 0 deletions, 0 modifications)
+2025-09-07 11:01:49 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Iniciando JWT Auth Reactive API...
+2025-09-07 11:01:49 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Starting JwtAuthReactiveApiApplication using Java 17.0.16 with PID 14764 (C:\Users\maho4\IdeaProjects\jwt-auth-reactive-api\target\classes started by maho4 in C:\Users\maho4\IdeaProjects\jwt-auth-reactive-api)
+2025-09-07 11:01:49 [restartedMain] DEBUG c.a.j.JwtAuthReactiveApiApplication - Running with Spring Boot v3.2.0, Spring v6.1.1
+2025-09-07 11:01:49 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - No active profile set, falling back to 1 default profile: "default"
+2025-09-07 11:01:49 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+2025-09-07 11:01:49 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 15 ms. Found 2 R2DBC repository interfaces.
+2025-09-07 11:01:49 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-09-07 11:01:50 [restartedMain] INFO  o.s.b.w.e.netty.NettyWebServer - Netty started on port 8080
+2025-09-07 11:01:50 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Started JwtAuthReactiveApiApplication in 0.547 seconds (process running for 555.362)
+2025-09-07 11:01:50 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2025-09-07 11:01:50 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - JWT Auth Reactive API iniciada exitosamente
+2025-09-07 11:01:50 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Documentación disponible en: http://localhost:8080/actuator
+2025-09-07 11:01:50 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Endpoints principales:
+2025-09-07 11:01:50 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - POST /api/auth/register - Registro de usuarios
+2025-09-07 11:01:50 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - POST /api/auth/login - Inicio de sesión
+2025-09-07 11:01:50 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - GET /api/auth/profile - Perfil del usuario
+2025-09-07 11:01:50 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - GET /api/users - Lista de usuarios (ADMIN)
+2025-09-07 11:08:33 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2025-09-07 11:08:33 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Iniciando JWT Auth Reactive API...
+2025-09-07 11:08:33 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Starting JwtAuthReactiveApiApplication using Java 17.0.16 with PID 14764 (C:\Users\maho4\IdeaProjects\jwt-auth-reactive-api\target\classes started by maho4 in C:\Users\maho4\IdeaProjects\jwt-auth-reactive-api)
+2025-09-07 11:08:33 [restartedMain] DEBUG c.a.j.JwtAuthReactiveApiApplication - Running with Spring Boot v3.2.0, Spring v6.1.1
+2025-09-07 11:08:33 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - No active profile set, falling back to 1 default profile: "default"
+2025-09-07 11:08:34 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+2025-09-07 11:08:34 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 19 ms. Found 2 R2DBC repository interfaces.
+2025-09-07 11:08:34 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-09-07 11:08:34 [restartedMain] INFO  o.s.b.w.e.netty.NettyWebServer - Netty started on port 8080
+2025-09-07 11:08:34 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Started JwtAuthReactiveApiApplication in 1.062 seconds (process running for 960.216)
+2025-09-07 11:08:34 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2025-09-07 11:08:34 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - JWT Auth Reactive API iniciada exitosamente
+2025-09-07 11:08:34 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Documentación disponible en: http://localhost:8080/actuator
+2025-09-07 11:08:34 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Endpoints principales:
+2025-09-07 11:08:34 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - POST /api/auth/register - Registro de usuarios
+2025-09-07 11:08:34 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - POST /api/auth/login - Inicio de sesión
+2025-09-07 11:08:34 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - GET /api/auth/profile - Perfil del usuario
+2025-09-07 11:08:34 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - GET /api/users - Lista de usuarios (ADMIN)
+2025-09-07 11:08:43 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2025-09-07 11:08:43 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Iniciando JWT Auth Reactive API...
+2025-09-07 11:08:43 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Starting JwtAuthReactiveApiApplication using Java 17.0.16 with PID 14764 (C:\Users\maho4\IdeaProjects\jwt-auth-reactive-api\target\classes started by maho4 in C:\Users\maho4\IdeaProjects\jwt-auth-reactive-api)
+2025-09-07 11:08:43 [restartedMain] DEBUG c.a.j.JwtAuthReactiveApiApplication - Running with Spring Boot v3.2.0, Spring v6.1.1
+2025-09-07 11:08:43 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - No active profile set, falling back to 1 default profile: "default"
+2025-09-07 11:08:43 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+2025-09-07 11:08:43 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 13 ms. Found 2 R2DBC repository interfaces.
+2025-09-07 11:08:44 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-09-07 11:08:44 [restartedMain] INFO  o.s.b.w.e.netty.NettyWebServer - Netty started on port 8080
+2025-09-07 11:08:44 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Started JwtAuthReactiveApiApplication in 0.598 seconds (process running for 969.547)
+2025-09-07 11:08:44 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2025-09-07 11:08:44 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - JWT Auth Reactive API iniciada exitosamente
+2025-09-07 11:08:44 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Documentación disponible en: http://localhost:8080/actuator
+2025-09-07 11:08:44 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Endpoints principales:
+2025-09-07 11:08:44 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - POST /api/auth/register - Registro de usuarios
+2025-09-07 11:08:44 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - POST /api/auth/login - Inicio de sesión
+2025-09-07 11:08:44 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - GET /api/auth/profile - Perfil del usuario
+2025-09-07 11:08:44 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - GET /api/users - Lista de usuarios (ADMIN)
+2025-09-07 11:10:52 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Starting JwtAuthReactiveApiApplication using Java 17.0.16 with PID 17508 (C:\Users\maho4\IdeaProjects\jwt-auth-reactive-api\target\classes started by maho4 in C:\Users\maho4\IdeaProjects\jwt-auth-reactive-api)
+2025-09-07 11:10:52 [restartedMain] DEBUG c.a.j.JwtAuthReactiveApiApplication - Running with Spring Boot v3.2.0, Spring v6.1.1
+2025-09-07 11:10:52 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - No active profile set, falling back to 1 default profile: "default"
+2025-09-07 11:10:52 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-09-07 11:10:52 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-09-07 11:10:53 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+2025-09-07 11:10:53 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 234 ms. Found 2 R2DBC repository interfaces.
+2025-09-07 11:10:54 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-09-07 11:10:55 [restartedMain] INFO  o.s.b.w.e.netty.NettyWebServer - Netty started on port 8080
+2025-09-07 11:10:55 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Started JwtAuthReactiveApiApplication in 3.924 seconds (process running for 5.183)
+2025-09-07 11:10:55 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - JWT Auth Reactive API iniciada exitosamente
+2025-09-07 11:10:55 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Documentación disponible en: http://localhost:8080/actuator
+2025-09-07 11:10:55 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Endpoints principales:
+2025-09-07 11:10:55 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - POST /api/auth/register - Registro de usuarios
+2025-09-07 11:10:55 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - POST /api/auth/login - Inicio de sesión
+2025-09-07 11:10:55 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - GET /api/auth/profile - Perfil del usuario
+2025-09-07 11:10:55 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - GET /api/users - Lista de usuarios (ADMIN)
+2025-09-07 11:11:02 [parallel-2] ERROR c.a.j.e.GlobalExceptionHandler - Error no controlado: 
+org.springframework.web.reactive.resource.NoResourceFoundException: 404 NOT_FOUND "No static resource actuator."
+	at org.springframework.web.reactive.resource.ResourceWebHandler.lambda$handle$1(ResourceWebHandler.java:431)
+	at reactor.core.publisher.MonoDefer.subscribe(MonoDefer.java:45)
+	at reactor.core.publisher.Mono.subscribe(Mono.java:4512)
+	at reactor.core.publisher.FluxSwitchIfEmpty$SwitchIfEmptySubscriber.onComplete(FluxSwitchIfEmpty.java:82)
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.onComplete(MonoFlatMap.java:189)
+	at reactor.core.publisher.MonoNext$NextSubscriber.onComplete(MonoNext.java:102)
+	at reactor.core.publisher.FluxConcatMapNoPrefetch$FluxConcatMapNoPrefetchSubscriber.onComplete(FluxConcatMapNoPrefetch.java:240)
+	at reactor.core.publisher.FluxIterable$IterableSubscription.slowPath(FluxIterable.java:357)
+	at reactor.core.publisher.FluxIterable$IterableSubscription.request(FluxIterable.java:294)
+	at reactor.core.publisher.FluxConcatMapNoPrefetch$FluxConcatMapNoPrefetchSubscriber.request(FluxConcatMapNoPrefetch.java:336)
+	at reactor.core.publisher.MonoNext$NextSubscriber.request(MonoNext.java:108)
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.request(MonoFlatMap.java:194)
+	at reactor.core.publisher.Operators$MultiSubscriptionSubscriber.set(Operators.java:2367)
+	at reactor.core.publisher.Operators$MultiSubscriptionSubscriber.onSubscribe(Operators.java:2241)
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.onSubscribe(MonoFlatMap.java:117)
+	at reactor.core.publisher.MonoNext$NextSubscriber.onSubscribe(MonoNext.java:70)
+	at reactor.core.publisher.FluxConcatMapNoPrefetch$FluxConcatMapNoPrefetchSubscriber.onSubscribe(FluxConcatMapNoPrefetch.java:164)
+	at reactor.core.publisher.FluxIterable.subscribe(FluxIterable.java:201)
+	at reactor.core.publisher.FluxIterable.subscribe(FluxIterable.java:83)
+	at reactor.core.publisher.InternalMonoOperator.subscribe(InternalMonoOperator.java:76)
+	at reactor.core.publisher.MonoIgnoreThen$ThenIgnoreMain.subscribeNext(MonoIgnoreThen.java:264)
+	at reactor.core.publisher.MonoIgnoreThen.subscribe(MonoIgnoreThen.java:51)
+	at reactor.core.publisher.InternalMonoOperator.subscribe(InternalMonoOperator.java:76)
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.onNext(MonoFlatMap.java:165)
+	at reactor.core.publisher.FluxOnErrorResume$ResumeSubscriber.onNext(FluxOnErrorResume.java:79)
+	at reactor.core.publisher.FluxSwitchIfEmpty$SwitchIfEmptySubscriber.onNext(FluxSwitchIfEmpty.java:74)
+	at reactor.core.publisher.MonoNext$NextSubscriber.onNext(MonoNext.java:82)
+	at reactor.core.publisher.FluxConcatMapNoPrefetch$FluxConcatMapNoPrefetchSubscriber.innerNext(FluxConcatMapNoPrefetch.java:258)
+	at reactor.core.publisher.FluxConcatMap$ConcatMapInner.onNext(FluxConcatMap.java:863)
+	at reactor.core.publisher.FluxMapFuseable$MapFuseableSubscriber.onNext(FluxMapFuseable.java:129)
+	at reactor.core.publisher.Operators$ScalarSubscription.request(Operators.java:2571)
+	at reactor.core.publisher.FluxMapFuseable$MapFuseableSubscriber.request(FluxMapFuseable.java:171)
+	at reactor.core.publisher.Operators$MultiSubscriptionSubscriber.request(Operators.java:2331)
+	at reactor.core.publisher.FluxConcatMapNoPrefetch$FluxConcatMapNoPrefetchSubscriber.request(FluxConcatMapNoPrefetch.java:338)
+	at reactor.core.publisher.MonoNext$NextSubscriber.request(MonoNext.java:108)
+	at reactor.core.publisher.Operators$MultiSubscriptionSubscriber.set(Operators.java:2367)
+	at reactor.core.publisher.Operators$MultiSubscriptionSubscriber.onSubscribe(Operators.java:2241)
+	at reactor.core.publisher.MonoNext$NextSubscriber.onSubscribe(MonoNext.java:70)
+	at reactor.core.publisher.FluxConcatMapNoPrefetch$FluxConcatMapNoPrefetchSubscriber.onSubscribe(FluxConcatMapNoPrefetch.java:164)
+	at reactor.core.publisher.FluxIterable.subscribe(FluxIterable.java:201)
+	at reactor.core.publisher.FluxIterable.subscribe(FluxIterable.java:83)
+	at reactor.core.publisher.InternalMonoOperator.subscribe(InternalMonoOperator.java:76)
+	at reactor.core.publisher.MonoDefer.subscribe(MonoDefer.java:53)
+	at reactor.core.publisher.MonoDefer.subscribe(MonoDefer.java:53)
+	at reactor.core.publisher.Mono.subscribe(Mono.java:4512)
+	at reactor.core.publisher.FluxSwitchIfEmpty$SwitchIfEmptySubscriber.onComplete(FluxSwitchIfEmpty.java:82)
+	at reactor.core.publisher.MonoPeekTerminal$MonoTerminalPeekSubscriber.onComplete(MonoPeekTerminal.java:299)
+	at reactor.core.publisher.MonoPeekTerminal$MonoTerminalPeekSubscriber.onComplete(MonoPeekTerminal.java:299)
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.onNext(MonoFlatMap.java:155)
+	at reactor.core.publisher.FluxSwitchIfEmpty$SwitchIfEmptySubscriber.onNext(FluxSwitchIfEmpty.java:74)
+	at reactor.core.publisher.FluxFilter$FilterSubscriber.onNext(FluxFilter.java:113)
+	at reactor.core.publisher.FluxDefaultIfEmpty$DefaultIfEmptySubscriber.onNext(FluxDefaultIfEmpty.java:122)
+	at reactor.core.publisher.MonoNext$NextSubscriber.onNext(MonoNext.java:82)
+	at reactor.core.publisher.FluxConcatMapNoPrefetch$FluxConcatMapNoPrefetchSubscriber.innerNext(FluxConcatMapNoPrefetch.java:258)
+	at reactor.core.publisher.FluxConcatMap$ConcatMapInner.onNext(FluxConcatMap.java:863)
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.onNext(MonoFlatMap.java:158)
+	at reactor.core.publisher.FluxMap$MapSubscriber.onNext(FluxMap.java:122)
+	at reactor.core.publisher.FluxFilter$FilterSubscriber.onNext(FluxFilter.java:113)
+	at reactor.core.publisher.FluxPeekFuseable$PeekConditionalSubscriber.onNext(FluxPeekFuseable.java:854)
+	at reactor.core.publisher.FluxSwitchIfEmpty$SwitchIfEmptySubscriber.onNext(FluxSwitchIfEmpty.java:74)
+	at reactor.core.publisher.MonoNext$NextSubscriber.onNext(MonoNext.java:82)
+	at reactor.core.publisher.FluxFilter$FilterSubscriber.onNext(FluxFilter.java:113)
+	at reactor.core.publisher.FluxFlatMap$FlatMapMain.tryEmitScalar(FluxFlatMap.java:492)
+	at reactor.core.publisher.FluxFlatMap$FlatMapMain.onNext(FluxFlatMap.java:424)
+	at reactor.core.publisher.FluxPeekFuseable$PeekFuseableSubscriber.onNext(FluxPeekFuseable.java:210)
+	at reactor.core.publisher.FluxIterable$IterableSubscription.slowPath(FluxIterable.java:335)
+	at reactor.core.publisher.FluxIterable$IterableSubscription.request(FluxIterable.java:294)
+	at reactor.core.publisher.FluxPeekFuseable$PeekFuseableSubscriber.request(FluxPeekFuseable.java:144)
+	at reactor.core.publisher.FluxFlatMap$FlatMapMain.onSubscribe(FluxFlatMap.java:373)
+	at reactor.core.publisher.FluxPeekFuseable$PeekFuseableSubscriber.onSubscribe(FluxPeekFuseable.java:178)
+	at reactor.core.publisher.FluxIterable.subscribe(FluxIterable.java:201)
+	at reactor.core.publisher.FluxIterable.subscribe(FluxIterable.java:83)
+	at reactor.core.publisher.InternalMonoOperator.subscribe(InternalMonoOperator.java:76)
+	at reactor.core.publisher.FluxConcatMapNoPrefetch$FluxConcatMapNoPrefetchSubscriber.onNext(FluxConcatMapNoPrefetch.java:206)
+	at reactor.core.publisher.FluxIterable$IterableSubscription.slowPath(FluxIterable.java:335)
+	at reactor.core.publisher.FluxIterable$IterableSubscription.request(FluxIterable.java:294)
+	at reactor.core.publisher.FluxConcatMapNoPrefetch$FluxConcatMapNoPrefetchSubscriber.innerComplete(FluxConcatMapNoPrefetch.java:274)
+	at reactor.core.publisher.FluxConcatMap$ConcatMapInner.onComplete(FluxConcatMap.java:887)
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.onComplete(MonoFlatMap.java:189)
+	at reactor.core.publisher.FluxMap$MapSubscriber.onComplete(FluxMap.java:144)
+	at reactor.core.publisher.FluxFilter$FilterSubscriber.onComplete(FluxFilter.java:166)
+	at reactor.core.publisher.FluxPeekFuseable$PeekConditionalSubscriber.onComplete(FluxPeekFuseable.java:940)
+	at reactor.core.publisher.FluxSwitchIfEmpty$SwitchIfEmptySubscriber.onComplete(FluxSwitchIfEmpty.java:85)
+	at reactor.core.publisher.Operators$ScalarSubscription.request(Operators.java:2573)
+	at reactor.core.publisher.Operators$MultiSubscriptionSubscriber.set(Operators.java:2367)
+	at reactor.core.publisher.Operators$MultiSubscriptionSubscriber.onSubscribe(Operators.java:2241)
+	at reactor.core.publisher.MonoJust.subscribe(MonoJust.java:55)
+	at reactor.core.publisher.Mono.subscribe(Mono.java:4512)
+	at reactor.core.publisher.FluxSwitchIfEmpty$SwitchIfEmptySubscriber.onComplete(FluxSwitchIfEmpty.java:82)
+	at reactor.core.publisher.MonoNext$NextSubscriber.onComplete(MonoNext.java:102)
+	at reactor.core.publisher.FluxFilter$FilterSubscriber.onComplete(FluxFilter.java:166)
+	at reactor.core.publisher.FluxFlatMap$FlatMapMain.checkTerminated(FluxFlatMap.java:850)
+	at reactor.core.publisher.FluxFlatMap$FlatMapMain.drainLoop(FluxFlatMap.java:612)
+	at reactor.core.publisher.FluxFlatMap$FlatMapMain.drain(FluxFlatMap.java:592)
+	at reactor.core.publisher.FluxFlatMap$FlatMapMain.request(FluxFlatMap.java:349)
+	at reactor.core.publisher.FluxFilter$FilterSubscriber.request(FluxFilter.java:186)
+	at reactor.core.publisher.MonoNext$NextSubscriber.request(MonoNext.java:108)
+	at reactor.core.publisher.Operators$MultiSubscriptionSubscriber.request(Operators.java:2331)
+	at reactor.core.publisher.FluxPeekFuseable$PeekConditionalSubscriber.request(FluxPeekFuseable.java:783)
+	at reactor.core.publisher.FluxFilter$FilterSubscriber.request(FluxFilter.java:186)
+	at reactor.core.publisher.FluxMap$MapSubscriber.request(FluxMap.java:164)
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.request(MonoFlatMap.java:194)
+	at reactor.core.publisher.Operators$MultiSubscriptionSubscriber.request(Operators.java:2331)
+	at reactor.core.publisher.FluxConcatMapNoPrefetch$FluxConcatMapNoPrefetchSubscriber.request(FluxConcatMapNoPrefetch.java:338)
+	at reactor.core.publisher.MonoNext$NextSubscriber.request(MonoNext.java:108)
+	at reactor.core.publisher.FluxDefaultIfEmpty$DefaultIfEmptySubscriber.request(FluxDefaultIfEmpty.java:98)
+	at reactor.core.publisher.FluxFilter$FilterSubscriber.request(FluxFilter.java:186)
+	at reactor.core.publisher.Operators$MultiSubscriptionSubscriber.set(Operators.java:2367)
+	at reactor.core.publisher.Operators$MultiSubscriptionSubscriber.onSubscribe(Operators.java:2241)
+	at reactor.core.publisher.FluxFilter$FilterSubscriber.onSubscribe(FluxFilter.java:85)
+	at reactor.core.publisher.Operators$BaseFluxToMonoOperator.onSubscribe(Operators.java:2051)
+	at reactor.core.publisher.MonoNext$NextSubscriber.onSubscribe(MonoNext.java:70)
+	at reactor.core.publisher.FluxConcatMapNoPrefetch$FluxConcatMapNoPrefetchSubscriber.onSubscribe(FluxConcatMapNoPrefetch.java:164)
+	at reactor.core.publisher.FluxIterable.subscribe(FluxIterable.java:201)
+	at reactor.core.publisher.FluxIterable.subscribe(FluxIterable.java:83)
+	at reactor.core.publisher.InternalMonoOperator.subscribe(InternalMonoOperator.java:76)
+	at reactor.core.publisher.MonoDefer.subscribe(MonoDefer.java:53)
+	at reactor.core.publisher.InternalMonoOperator.subscribe(InternalMonoOperator.java:76)
+	at reactor.core.publisher.MonoDefer.subscribe(MonoDefer.java:53)
+	at reactor.core.publisher.MonoIgnoreThen$ThenIgnoreMain.subscribeNext(MonoIgnoreThen.java:264)
+	at reactor.core.publisher.MonoIgnoreThen.subscribe(MonoIgnoreThen.java:51)
+	at reactor.core.publisher.Mono.subscribe(Mono.java:4512)
+	at reactor.core.publisher.FluxSwitchIfEmpty$SwitchIfEmptySubscriber.onComplete(FluxSwitchIfEmpty.java:82)
+	at reactor.core.publisher.FluxFilter$FilterSubscriber.onComplete(FluxFilter.java:166)
+	at reactor.core.publisher.FluxPeekFuseable$PeekConditionalSubscriber.onComplete(FluxPeekFuseable.java:940)
+	at reactor.core.publisher.FluxSwitchIfEmpty$SwitchIfEmptySubscriber.onComplete(FluxSwitchIfEmpty.java:85)
+	at reactor.core.publisher.Operators$ScalarSubscription.request(Operators.java:2573)
+	at reactor.core.publisher.Operators$MultiSubscriptionSubscriber.set(Operators.java:2367)
+	at reactor.core.publisher.Operators$MultiSubscriptionSubscriber.onSubscribe(Operators.java:2241)
+	at reactor.core.publisher.MonoJust.subscribe(MonoJust.java:55)
+	at reactor.core.publisher.Mono.subscribe(Mono.java:4512)
+	at reactor.core.publisher.FluxSwitchIfEmpty$SwitchIfEmptySubscriber.onComplete(FluxSwitchIfEmpty.java:82)
+	at reactor.core.publisher.MonoNext$NextSubscriber.onComplete(MonoNext.java:102)
+	at reactor.core.publisher.FluxFilter$FilterSubscriber.onComplete(FluxFilter.java:166)
+	at reactor.core.publisher.FluxFlatMap$FlatMapMain.checkTerminated(FluxFlatMap.java:850)
+	at reactor.core.publisher.FluxFlatMap$FlatMapMain.drainLoop(FluxFlatMap.java:612)
+	at reactor.core.publisher.FluxFlatMap$FlatMapMain.drain(FluxFlatMap.java:592)
+	at reactor.core.publisher.FluxFlatMap$FlatMapMain.onComplete(FluxFlatMap.java:469)
+	at reactor.core.publisher.FluxPeekFuseable$PeekFuseableSubscriber.onComplete(FluxPeekFuseable.java:277)
+	at reactor.core.publisher.FluxIterable$IterableSubscription.slowPath(FluxIterable.java:357)
+	at reactor.core.publisher.FluxIterable$IterableSubscription.request(FluxIterable.java:294)
+	at reactor.core.publisher.FluxPeekFuseable$PeekFuseableSubscriber.request(FluxPeekFuseable.java:144)
+	at reactor.core.publisher.FluxFlatMap$FlatMapMain.onSubscribe(FluxFlatMap.java:373)
+	at reactor.core.publisher.FluxPeekFuseable$PeekFuseableSubscriber.onSubscribe(FluxPeekFuseable.java:178)
+	at reactor.core.publisher.FluxIterable.subscribe(FluxIterable.java:201)
+	at reactor.core.publisher.FluxIterable.subscribe(FluxIterable.java:83)
+	at reactor.core.publisher.InternalMonoOperator.subscribe(InternalMonoOperator.java:76)
+	at reactor.core.publisher.MonoDefer.subscribe(MonoDefer.java:53)
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.onNext(MonoFlatMap.java:165)
+	at reactor.core.publisher.Operators$BaseFluxToMonoOperator.completePossiblyEmpty(Operators.java:2097)
+	at reactor.core.publisher.FluxDefaultIfEmpty$DefaultIfEmptySubscriber.onComplete(FluxDefaultIfEmpty.java:134)
+	at reactor.core.publisher.FluxMap$MapSubscriber.onComplete(FluxMap.java:144)
+	at reactor.core.publisher.FluxMap$MapSubscriber.onComplete(FluxMap.java:144)
+	at reactor.core.publisher.FluxFilter$FilterSubscriber.onComplete(FluxFilter.java:166)
+	at reactor.core.publisher.FluxMap$MapConditionalSubscriber.onComplete(FluxMap.java:275)
+	at reactor.core.publisher.Operators$MonoSubscriber.complete(Operators.java:1866)
+	at reactor.core.publisher.MonoCacheTime$CoordinatorSubscriber.signalCached(MonoCacheTime.java:337)
+	at reactor.core.publisher.MonoCacheTime$CoordinatorSubscriber.onNext(MonoCacheTime.java:354)
+	at reactor.core.publisher.FluxPeek$PeekSubscriber.onNext(FluxPeek.java:200)
+	at reactor.core.publisher.FluxSwitchIfEmpty$SwitchIfEmptySubscriber.onNext(FluxSwitchIfEmpty.java:74)
+	at reactor.core.publisher.MonoPeekTerminal$MonoTerminalPeekSubscriber.onNext(MonoPeekTerminal.java:180)
+	at reactor.core.publisher.MonoPublishOn$PublishOnSubscriber.run(MonoPublishOn.java:181)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+2025-09-07 11:15:56 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Starting JwtAuthReactiveApiApplication using Java 17.0.16 with PID 12588 (C:\Users\maho4\IdeaProjects\jwt-auth-reactive-api\target\classes started by maho4 in C:\Users\maho4\IdeaProjects\jwt-auth-reactive-api)
+2025-09-07 11:15:56 [restartedMain] DEBUG c.a.j.JwtAuthReactiveApiApplication - Running with Spring Boot v3.2.0, Spring v6.1.1
+2025-09-07 11:15:56 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - No active profile set, falling back to 1 default profile: "default"
+2025-09-07 11:15:56 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-09-07 11:15:56 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-09-07 11:15:57 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+2025-09-07 11:15:57 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 227 ms. Found 2 R2DBC repository interfaces.
+2025-09-07 11:15:58 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-09-07 11:15:59 [restartedMain] INFO  o.s.b.w.e.netty.NettyWebServer - Netty started on port 8080
+2025-09-07 11:15:59 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Started JwtAuthReactiveApiApplication in 3.963 seconds (process running for 4.993)
+2025-09-07 11:15:59 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - JWT Auth Reactive API iniciada exitosamente
+2025-09-07 11:15:59 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Documentación disponible en: http://localhost:8080/actuator
+2025-09-07 11:15:59 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Endpoints principales:
+2025-09-07 11:15:59 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - POST /api/auth/register - Registro de usuarios
+2025-09-07 11:15:59 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - POST /api/auth/login - Inicio de sesión
+2025-09-07 11:15:59 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - GET /api/auth/profile - Perfil del usuario
+2025-09-07 11:15:59 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - GET /api/users - Lista de usuarios (ADMIN)
+2025-09-07 11:16:10 [parallel-2] INFO  c.a.j.controller.AuthController - GET /api/auth/test - Endpoint de prueba
+2025-09-07 11:17:57 [parallel-4] ERROR c.a.j.e.GlobalExceptionHandler - Error no controlado: 
+org.springframework.web.server.MethodNotAllowedException: 405 METHOD_NOT_ALLOWED "Request method 'GET' is not supported."
+	at org.springframework.web.reactive.result.method.RequestMappingInfoHandlerMapping.handleNoMatch(RequestMappingInfoHandlerMapping.java:196)
+	at org.springframework.web.reactive.result.method.AbstractHandlerMethodMapping.lookupHandlerMethod(AbstractHandlerMethodMapping.java:360)
+	at org.springframework.web.reactive.result.method.AbstractHandlerMethodMapping.getHandlerInternal(AbstractHandlerMethodMapping.java:297)
+	at org.springframework.web.reactive.result.method.RequestMappingInfoHandlerMapping.getHandlerInternal(RequestMappingInfoHandlerMapping.java:105)
+	at org.springframework.web.reactive.handler.AbstractHandlerMapping.getHandler(AbstractHandlerMapping.java:187)
+	at org.springframework.web.reactive.DispatcherHandler.lambda$handle$0(DispatcherHandler.java:150)
+	at reactor.core.publisher.FluxConcatMapNoPrefetch$FluxConcatMapNoPrefetchSubscriber.onNext(FluxConcatMapNoPrefetch.java:183)
+	at reactor.core.publisher.FluxIterable$IterableSubscription.slowPath(FluxIterable.java:335)
+	at reactor.core.publisher.FluxIterable$IterableSubscription.request(FluxIterable.java:294)
+	at reactor.core.publisher.FluxConcatMapNoPrefetch$FluxConcatMapNoPrefetchSubscriber.request(FluxConcatMapNoPrefetch.java:336)
+	at reactor.core.publisher.MonoNext$NextSubscriber.request(MonoNext.java:108)
+	at reactor.core.publisher.Operators$MultiSubscriptionSubscriber.set(Operators.java:2367)
+	at reactor.core.publisher.Operators$MultiSubscriptionSubscriber.onSubscribe(Operators.java:2241)
+	at reactor.core.publisher.MonoNext$NextSubscriber.onSubscribe(MonoNext.java:70)
+	at reactor.core.publisher.FluxConcatMapNoPrefetch$FluxConcatMapNoPrefetchSubscriber.onSubscribe(FluxConcatMapNoPrefetch.java:164)
+	at reactor.core.publisher.FluxIterable.subscribe(FluxIterable.java:201)
+	at reactor.core.publisher.FluxIterable.subscribe(FluxIterable.java:83)
+	at reactor.core.publisher.InternalMonoOperator.subscribe(InternalMonoOperator.java:76)
+	at reactor.core.publisher.MonoDefer.subscribe(MonoDefer.java:53)
+	at reactor.core.publisher.MonoDefer.subscribe(MonoDefer.java:53)
+	at reactor.core.publisher.Mono.subscribe(Mono.java:4512)
+	at reactor.core.publisher.FluxSwitchIfEmpty$SwitchIfEmptySubscriber.onComplete(FluxSwitchIfEmpty.java:82)
+	at reactor.core.publisher.MonoPeekTerminal$MonoTerminalPeekSubscriber.onComplete(MonoPeekTerminal.java:299)
+	at reactor.core.publisher.MonoPeekTerminal$MonoTerminalPeekSubscriber.onComplete(MonoPeekTerminal.java:299)
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.onNext(MonoFlatMap.java:155)
+	at reactor.core.publisher.FluxSwitchIfEmpty$SwitchIfEmptySubscriber.onNext(FluxSwitchIfEmpty.java:74)
+	at reactor.core.publisher.FluxFilter$FilterSubscriber.onNext(FluxFilter.java:113)
+	at reactor.core.publisher.FluxDefaultIfEmpty$DefaultIfEmptySubscriber.onNext(FluxDefaultIfEmpty.java:122)
+	at reactor.core.publisher.MonoNext$NextSubscriber.onNext(MonoNext.java:82)
+	at reactor.core.publisher.FluxConcatMapNoPrefetch$FluxConcatMapNoPrefetchSubscriber.innerNext(FluxConcatMapNoPrefetch.java:258)
+	at reactor.core.publisher.FluxConcatMap$ConcatMapInner.onNext(FluxConcatMap.java:863)
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.onNext(MonoFlatMap.java:158)
+	at reactor.core.publisher.FluxMap$MapSubscriber.onNext(FluxMap.java:122)
+	at reactor.core.publisher.FluxFilter$FilterSubscriber.onNext(FluxFilter.java:113)
+	at reactor.core.publisher.FluxPeekFuseable$PeekConditionalSubscriber.onNext(FluxPeekFuseable.java:854)
+	at reactor.core.publisher.FluxSwitchIfEmpty$SwitchIfEmptySubscriber.onNext(FluxSwitchIfEmpty.java:74)
+	at reactor.core.publisher.MonoNext$NextSubscriber.onNext(MonoNext.java:82)
+	at reactor.core.publisher.FluxFilter$FilterSubscriber.onNext(FluxFilter.java:113)
+	at reactor.core.publisher.FluxFlatMap$FlatMapMain.drainLoop(FluxFlatMap.java:639)
+	at reactor.core.publisher.FluxFlatMap$FlatMapMain.drain(FluxFlatMap.java:592)
+	at reactor.core.publisher.FluxFlatMap$FlatMapMain.request(FluxFlatMap.java:349)
+	at reactor.core.publisher.FluxFilter$FilterSubscriber.request(FluxFilter.java:186)
+	at reactor.core.publisher.MonoNext$NextSubscriber.request(MonoNext.java:108)
+	at reactor.core.publisher.Operators$MultiSubscriptionSubscriber.request(Operators.java:2331)
+	at reactor.core.publisher.FluxPeekFuseable$PeekConditionalSubscriber.request(FluxPeekFuseable.java:783)
+	at reactor.core.publisher.FluxFilter$FilterSubscriber.request(FluxFilter.java:186)
+	at reactor.core.publisher.FluxMap$MapSubscriber.request(FluxMap.java:164)
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.request(MonoFlatMap.java:194)
+	at reactor.core.publisher.Operators$MultiSubscriptionSubscriber.request(Operators.java:2331)
+	at reactor.core.publisher.FluxConcatMapNoPrefetch$FluxConcatMapNoPrefetchSubscriber.request(FluxConcatMapNoPrefetch.java:338)
+	at reactor.core.publisher.MonoNext$NextSubscriber.request(MonoNext.java:108)
+	at reactor.core.publisher.FluxDefaultIfEmpty$DefaultIfEmptySubscriber.request(FluxDefaultIfEmpty.java:98)
+	at reactor.core.publisher.FluxFilter$FilterSubscriber.request(FluxFilter.java:186)
+	at reactor.core.publisher.Operators$MultiSubscriptionSubscriber.set(Operators.java:2367)
+	at reactor.core.publisher.Operators$MultiSubscriptionSubscriber.onSubscribe(Operators.java:2241)
+	at reactor.core.publisher.FluxFilter$FilterSubscriber.onSubscribe(FluxFilter.java:85)
+	at reactor.core.publisher.Operators$BaseFluxToMonoOperator.onSubscribe(Operators.java:2051)
+	at reactor.core.publisher.MonoNext$NextSubscriber.onSubscribe(MonoNext.java:70)
+	at reactor.core.publisher.FluxConcatMapNoPrefetch$FluxConcatMapNoPrefetchSubscriber.onSubscribe(FluxConcatMapNoPrefetch.java:164)
+	at reactor.core.publisher.FluxIterable.subscribe(FluxIterable.java:201)
+	at reactor.core.publisher.FluxIterable.subscribe(FluxIterable.java:83)
+	at reactor.core.publisher.InternalMonoOperator.subscribe(InternalMonoOperator.java:76)
+	at reactor.core.publisher.MonoDefer.subscribe(MonoDefer.java:53)
+	at reactor.core.publisher.InternalMonoOperator.subscribe(InternalMonoOperator.java:76)
+	at reactor.core.publisher.MonoDefer.subscribe(MonoDefer.java:53)
+	at reactor.core.publisher.MonoIgnoreThen$ThenIgnoreMain.subscribeNext(MonoIgnoreThen.java:264)
+	at reactor.core.publisher.MonoIgnoreThen.subscribe(MonoIgnoreThen.java:51)
+	at reactor.core.publisher.Mono.subscribe(Mono.java:4512)
+	at reactor.core.publisher.FluxSwitchIfEmpty$SwitchIfEmptySubscriber.onComplete(FluxSwitchIfEmpty.java:82)
+	at reactor.core.publisher.FluxFilter$FilterSubscriber.onComplete(FluxFilter.java:166)
+	at reactor.core.publisher.FluxPeekFuseable$PeekConditionalSubscriber.onComplete(FluxPeekFuseable.java:940)
+	at reactor.core.publisher.FluxSwitchIfEmpty$SwitchIfEmptySubscriber.onComplete(FluxSwitchIfEmpty.java:85)
+	at reactor.core.publisher.Operators$ScalarSubscription.request(Operators.java:2573)
+	at reactor.core.publisher.Operators$MultiSubscriptionSubscriber.set(Operators.java:2367)
+	at reactor.core.publisher.Operators$MultiSubscriptionSubscriber.onSubscribe(Operators.java:2241)
+	at reactor.core.publisher.MonoJust.subscribe(MonoJust.java:55)
+	at reactor.core.publisher.Mono.subscribe(Mono.java:4512)
+	at reactor.core.publisher.FluxSwitchIfEmpty$SwitchIfEmptySubscriber.onComplete(FluxSwitchIfEmpty.java:82)
+	at reactor.core.publisher.MonoNext$NextSubscriber.onComplete(MonoNext.java:102)
+	at reactor.core.publisher.FluxFilter$FilterSubscriber.onComplete(FluxFilter.java:166)
+	at reactor.core.publisher.FluxFlatMap$FlatMapMain.checkTerminated(FluxFlatMap.java:850)
+	at reactor.core.publisher.FluxFlatMap$FlatMapMain.drainLoop(FluxFlatMap.java:612)
+	at reactor.core.publisher.FluxFlatMap$FlatMapMain.drain(FluxFlatMap.java:592)
+	at reactor.core.publisher.FluxFlatMap$FlatMapMain.onComplete(FluxFlatMap.java:469)
+	at reactor.core.publisher.FluxPeekFuseable$PeekFuseableSubscriber.onComplete(FluxPeekFuseable.java:277)
+	at reactor.core.publisher.FluxIterable$IterableSubscription.slowPath(FluxIterable.java:357)
+	at reactor.core.publisher.FluxIterable$IterableSubscription.request(FluxIterable.java:294)
+	at reactor.core.publisher.FluxPeekFuseable$PeekFuseableSubscriber.request(FluxPeekFuseable.java:144)
+	at reactor.core.publisher.FluxFlatMap$FlatMapMain.onSubscribe(FluxFlatMap.java:373)
+	at reactor.core.publisher.FluxPeekFuseable$PeekFuseableSubscriber.onSubscribe(FluxPeekFuseable.java:178)
+	at reactor.core.publisher.FluxIterable.subscribe(FluxIterable.java:201)
+	at reactor.core.publisher.FluxIterable.subscribe(FluxIterable.java:83)
+	at reactor.core.publisher.InternalMonoOperator.subscribe(InternalMonoOperator.java:76)
+	at reactor.core.publisher.MonoDefer.subscribe(MonoDefer.java:53)
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.onNext(MonoFlatMap.java:165)
+	at reactor.core.publisher.Operators$BaseFluxToMonoOperator.completePossiblyEmpty(Operators.java:2097)
+	at reactor.core.publisher.FluxDefaultIfEmpty$DefaultIfEmptySubscriber.onComplete(FluxDefaultIfEmpty.java:134)
+	at reactor.core.publisher.FluxMap$MapSubscriber.onComplete(FluxMap.java:144)
+	at reactor.core.publisher.FluxMap$MapSubscriber.onComplete(FluxMap.java:144)
+	at reactor.core.publisher.FluxFilter$FilterSubscriber.onComplete(FluxFilter.java:166)
+	at reactor.core.publisher.FluxMap$MapConditionalSubscriber.onComplete(FluxMap.java:275)
+	at reactor.core.publisher.Operators$MonoSubscriber.complete(Operators.java:1866)
+	at reactor.core.publisher.MonoCacheTime$CoordinatorSubscriber.signalCached(MonoCacheTime.java:337)
+	at reactor.core.publisher.MonoCacheTime$CoordinatorSubscriber.onNext(MonoCacheTime.java:354)
+	at reactor.core.publisher.FluxPeek$PeekSubscriber.onNext(FluxPeek.java:200)
+	at reactor.core.publisher.FluxSwitchIfEmpty$SwitchIfEmptySubscriber.onNext(FluxSwitchIfEmpty.java:74)
+	at reactor.core.publisher.MonoPeekTerminal$MonoTerminalPeekSubscriber.onNext(MonoPeekTerminal.java:180)
+	at reactor.core.publisher.MonoPublishOn$PublishOnSubscriber.run(MonoPublishOn.java:181)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:68)
+	at reactor.core.scheduler.SchedulerTask.call(SchedulerTask.java:28)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+2025-09-07 11:38:24 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Starting JwtAuthReactiveApiApplication using Java 17.0.16 with PID 10960 (C:\Users\maho4\IdeaProjects\jwt-auth-reactive-api\target\classes started by maho4 in C:\Users\maho4\IdeaProjects\jwt-auth-reactive-api)
+2025-09-07 11:38:24 [restartedMain] DEBUG c.a.j.JwtAuthReactiveApiApplication - Running with Spring Boot v3.2.0, Spring v6.1.1
+2025-09-07 11:38:24 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - No active profile set, falling back to 1 default profile: "default"
+2025-09-07 11:38:24 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-09-07 11:38:24 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-09-07 11:38:25 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+2025-09-07 11:38:25 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 284 ms. Found 2 R2DBC repository interfaces.
+2025-09-07 11:38:27 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-09-07 11:38:28 [restartedMain] INFO  o.s.b.w.e.netty.NettyWebServer - Netty started on port 8080
+2025-09-07 11:38:28 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Started JwtAuthReactiveApiApplication in 4.945 seconds (process running for 6.685)
+2025-09-07 11:38:28 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - JWT Auth Reactive API iniciada exitosamente
+2025-09-07 11:38:28 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Documentación disponible en: http://localhost:8080/actuator
+2025-09-07 11:38:28 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication - Endpoints principales:
+2025-09-07 11:38:28 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - POST /api/auth/register - Registro de usuarios
+2025-09-07 11:38:28 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - POST /api/auth/login - Inicio de sesión
+2025-09-07 11:38:28 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - GET /api/auth/profile - Perfil del usuario
+2025-09-07 11:38:28 [restartedMain] INFO  c.a.j.JwtAuthReactiveApiApplication -   - GET /api/users - Lista de usuarios (ADMIN)
+2025-09-07 11:39:36 [reactor-http-nio-3] INFO  c.a.j.controller.AuthController - POST /api/auth/login - Iniciando sesión: admin
+2025-09-07 11:39:36 [reactor-http-nio-3] INFO  c.a.j.service.AuthService - Iniciando login para usuario: admin
+2025-09-07 11:39:36 [reactor-tcp-nio-2] DEBUG io.r2dbc.pool.ConnectionPool - Obtaining new connection from the pool
+2025-09-07 11:39:36 [reactor-tcp-nio-2] DEBUG o.s.r2dbc.core.DefaultDatabaseClient - Executing SQL statement [SELECT * FROM users WHERE username = ? AND is_active = true]
+2025-09-07 11:39:36 [reactor-tcp-nio-2] DEBUG io.r2dbc.pool.PooledConnection - Releasing connection
+2025-09-07 11:39:37 [reactor-tcp-nio-2] ERROR c.a.j.service.AuthService - Error en login para usuario admin: Credenciales inválidas
+2025-09-07 11:39:37 [reactor-tcp-nio-2] ERROR c.a.j.controller.AuthController - Error en login: Credenciales inválidas
+2025-09-07 11:39:37 [reactor-tcp-nio-2] ERROR c.a.j.e.GlobalExceptionHandler - Credenciales inválidas: Credenciales inválidas
